@@ -1,0 +1,12 @@
+"use client";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+export function Progress({active}: {active:boolean}) {
+  const router=useRouter();
+  useEffect(()=>{
+    if (!active) return;
+    const timer=window.setInterval(()=>router.refresh(),2200);
+    return ()=>window.clearInterval(timer);
+  },[active,router]);
+  return active ? <p className="notice" role="status">Import in progress. The results update automatically.</p> : null;
+}
